@@ -1,1 +1,28 @@
-Welcome to the wifi-association-presence wiki!
+**Wi-Fi Association Presence** is a Home Assistant integration that tells who is home from
+your Wi-Fi access points' own lists of connected clients. A phone that sleeps stays
+connected, so presence doesn't flap the way ping or ARP based trackers do, and each
+access point's area tells you which room someone is in.
+
+The [README](https://github.com/darek-margas/wifi-association-presence#readme) has the
+overview, installation, setup and the per-type notes. This wiki has the guides that are
+too long for it.
+
+## Guides
+
+- [Cisco Catalyst 9800](Cisco-Catalyst-9800): lightweight Cisco APs through their
+  controller, over SSH or SNMP, and what to set up on the controller.
+- [Troubleshooting](Troubleshooting): what the error messages mean and what to check.
+
+## Elsewhere
+
+- [Supported access points](https://github.com/darek-margas/wifi-association-presence#supported-access-points)
+  and [what each type reports](https://github.com/darek-margas/wifi-association-presence#what-each-type-reports)
+- [Help add your access point](https://github.com/darek-margas/wifi-association-presence#help-add-your-access-point):
+  collecting a report for a model that isn't supported yet
+- [Coverage dashboard](https://github.com/darek-margas/wifi-association-presence/blob/main/docs/coverage-dashboard.md)
+- [Roadmap](https://github.com/darek-margas/wifi-association-presence#roadmap)
+- The access point drivers are a separate library,
+  [wifi-ap-associations](https://github.com/darek-margas/wifi-ap-associations), usable
+  without Home Assistant.
+- [Issues](https://github.com/darek-margas/wifi-association-presence/issues): bugs,
+  questions and new access point models.

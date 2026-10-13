@@ -1,0 +1,73 @@
+## Where to look
+
+- **The access point's sensors:** an access point that can't be read shows as
+  *unavailable*, and its clients age out after the grace period, while the other access
+  points keep updating.
+- **The log:** Settings → System → Logs. A failing access point logs once
+  `Cannot read access point <name>: <reason>` and `Access point <name> is readable again`
+  when it recovers. For more detail, add to `configuration.yaml` and restart:
+
+  ```yaml
+  logger:
+    logs:
+      custom_components.wifi_association_presence: debug
+  ```
+
+- **Diagnostics:** Settings → Devices & services → Wi-Fi Association Presence → ⋮ on the
+  hub → **Download diagnostics**. It holds the setup (without passwords) and the last
+  access point report.
+
+## Adding or editing an access point
+
+| Message | What to check |
+|---|---|
+| The access point rejected the username or password. | The login. For SNMP v3: the user, keys and both algorithms must match the device's. |
+| Could not connect to the access point or read its client list. | Address and port, that SSH (or SNMP) is enabled, and that Home Assistant can reach it. The log has the reason. |
+| This access point is already configured. | Another access point entry points at the same device, or for Cisco at the same controller and AP name, also if added over the other method (SSH vs SNMP). |
+
+## Messages in the log
+
+### Any type
+
+| Reason | Meaning |
+|---|---|
+| `login rejected` | Username or password wrong, or the user may not log in over SSH. |
+| `ConnectionRefusedError`, `TimeoutError`, `OSError` | Nothing answers on that address and port: wrong address, SSH disabled, or a firewall. |
+| `no CLI prompt within … s` / `console closed the connection` | The console didn't answer as expected: the device is busy, or its prompt looks different (please open an issue with a report). |
+
+### Cisco Catalyst 9800 (see also [its page](Cisco-Catalyst-9800))
+
+| Reason | Meaning |
+|---|---|
+| `AP 'AP01' is not joined to the controller` | The AP name doesn't match `show ap summary` (it is case-sensitive), or the AP is down. |
+| `AP 'AP01' is Downloading` (or another state) | The AP isn't `Registered`, e.g. after a controller upgrade; it recovers by itself. |
+| `show wireless client summary: % Invalid input …` / `% Authorization failed` | The user may not run that command. |
+| `Client table has N rows, the controller announced M` | The answer was cut off; usually a one-off. If it repeats, open an issue. |
+| `Controller read took over 45 s` | The controller answered too slowly; the next poll tries again. |
+| `SNMP: No SNMP response received before timeout; …` | Wrong address or port, SNMP disabled, or (v2c) a wrong community: a device ignores a wrong community instead of rejecting it. |
+| `SNMPv3 user or keys rejected: …` | User, keys or algorithms don't match the controller's. |
+| `SNMP v2c needs a community` / `SNMPv3 needs a user` / `… an authentication key` | The access point's settings lack what its SNMP version needs. |
+
+## Signal is empty
+
+- **Cisco over SSH:** signal arrives in turns, so give it two polls. After a roam it is
+  empty until the client's next reading. If it stays empty for everyone, the user may not
+  be allowed `show wireless client mac-address <mac> detail`: presence keeps working, and
+  a user with that command allowed brings signal back.
+- **Cisco over SNMP:** no signal yet.
+- **D-Link DAP:** signal is in percent, not dBm.
+
+## Someone shows away while at home
+
+- Check the access point's sensors: if it was unavailable, its clients aged out after the
+  grace period. Make the grace period longer (the integration's options) if your access
+  points or network drop out for longer than that.
+- Phones with **private (random) Wi-Fi addresses** get a new MAC per network or over
+  time; track the address the phone uses for your network, and turn off rotating
+  addresses for it if the phone offers that.
+- Some devices leave Wi-Fi when idle (e.g. power saving on some tablets or IoT devices);
+  presence can only see what the access point lists.
+
+Still stuck? Open an [issue](https://github.com/darek-margas/wifi-association-presence/issues)
+with the log lines and, if relevant, the diagnostics file (check it for anything private
+first).
