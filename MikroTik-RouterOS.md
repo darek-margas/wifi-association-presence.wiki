@@ -45,9 +45,17 @@ still authenticating has no `A` (authorized) flag and doesn't count yet. A regis
 table that exists but can't be read makes the access point unreadable rather than empty.
 
 A **CAPsMAN controller** lists the clients of all its CAPs, so as one access point entry
-it reports all of them as one: presence works, but not per room. Per-CAP areas would
-need the CAP each client is on; a report from a CAPsMAN setup would show whether that's
-possible.
+it reports all of them as one: presence works, but not per room. The registration table
+names only the interface a client is on (e.g. `ap_upstairs-virtual8`), so per-CAP areas
+need the link from interface to CAP. One access point per CAP, read from the controller
+like the Cisco 9800, is planned in
+[issue #11](https://github.com/darek-margas/wifi-association-presence/issues/11). If you
+use CAPsMAN, a report from the controller helps: from 0.8.0b10, Collect access point
+report → SSH → **MikroTik RouterOS** also reads its radios and CAPs; attach it to #11.
+
+Until then, check whether a CAP's own `/interface wifi registration-table print terse`
+lists its clients. If it does, add each CAP directly as a MikroTik access point, each in
+its own area.
 
 ## Testing
 
