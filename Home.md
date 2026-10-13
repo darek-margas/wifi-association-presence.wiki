@@ -26,3 +26,11 @@ too long for it.
   without Home Assistant.
 - [Issues](https://github.com/darek-margas/wifi-association-presence/issues): bugs,
   questions and new access point models.
+
+## Contributing
+
+- [Writing a driver](https://github.com/darek-margas/wifi-ap-associations/wiki/Writing-a-driver),
+  in the library's wiki: the driver interface, controller drivers, testing against a
+  report and releasing.
+- [Adding a driver](https://github.com/darek-margas/wifi-association-presence#adding-a-driver):
+  what a new driver needs in this integration (labels, data sources).
