@@ -3,17 +3,20 @@ themselves: their **Catalyst 9800 controller** does, for all of them at once. So
 integration reads the controller, and you add **one access point per Cisco AP**, each
 with the controller's address and login plus the AP's name on the controller.
 
-Both ways of reading the controller are **experimental**, available from the 0.8.0
-betas (in HACS, turn on *Show beta versions*).
+Both are in the 0.8.0 betas (in HACS, turn on *Show beta versions*). SSH is confirmed;
+SNMP is still **experimental**.
 
-|  | SSH | SNMP |
+|  | SSH | SNMP (experimental) |
 |---|---|---|
-| For | Most setups | Controllers you can't reach over SSH |
 | Presence, SSID, band | ✓ | ✓ |
 | AP name, model, location | ✓ | ✓ |
-| Signal (dBm) | ✓, each client refreshed about every 2 minutes | not yet |
-| Connected time | ✓ | not yet |
-| Confirmed on | C9800-CL, IOS-XE 17.15.5, C9120AXI APs | built from that controller's SNMP data |
+| Signal (dBm) | ✓, each client refreshed about every 2 minutes | ✓, every client every poll |
+| Connected time | ✓ | ✓ |
+| Controller setup | a user with a parser view (below) | an SNMPv3 user (below) |
+| Confirmed on | C9800-CL, IOS-XE 17.15.5, C9120AXI APs, in Home Assistant | the same controller: clients, SSIDs and bands matched SSH; signal built from its reports |
+
+Where SNMP is available it is the lighter option: one read of ten columns gives signal
+for every client, where SSH asks for client details a few at a time.
 
 Use one or the other for a given AP: the same AP added over both SSH and SNMP is refused,
 because its clients would count twice.
@@ -43,12 +46,44 @@ controller share one login each minute.
 
 ### A user for the integration
 
-A **privilege 1** user is enough for presence (confirmed on IOS-XE 17.15.5). On the
-controller, in configuration mode:
+A **privilege 1** user can run the summaries, so it gives presence, but not signal:
+`show wireless client mac-address <mac> detail` needs privilege 15 (privilege 14 still
+rejects `detail`). Rather than giving the integration privilege 15, give it a
+**parser view** that allows exactly the commands it runs. This setup was tested on
+IOS-XE 17.15.5 by the reporter of
+[issue #10](https://github.com/darek-margas/wifi-association-presence/issues/10), with
+signal working in Home Assistant:
 
 ```
-username ha-presence privilege 1 secret <password>
+aaa new-model
+aaa authentication login default local
+aaa authorization exec default local
 ```
+
+Then, from root view (`enable view`):
+
+```
+parser view HA_PRESENCE
+ secret 0 <view-secret>
+ commands exec include all show wireless client mac-address
+ commands exec include show wireless client summary
+ commands exec include terminal length
+ commands exec include show ap summary
+ commands exec include show wlan summary
+```
+
+and assign the integration's user to it:
+
+```
+username ha-presence view HA_PRESENCE
+```
+
+`<view-secret>` is the view's own secret, not the user's password. The user lands in the
+view at login; anything else, such as `show running-config`, is refused.
+
+> **Careful:** `aaa new-model` changes how the controller authenticates logins. Before
+> enabling it, make sure you have console access that doesn't depend on it, and back up
+> the configuration.
 
 Each minute the integration logs in and runs:
 
@@ -78,10 +113,9 @@ is refreshed about every 2 minutes; a reading counts for up to 10 minutes.
 
 - A signal belongs to the AP it was read on. Right after a client roams, its signal is
   empty until its next reading, usually the next poll.
-- If the controller doesn't allow the detail command for the user, the integration stops
-  asking for an hour and tries again; signal stays empty, presence works as before.
-  *Whether a privilege 1 user may run it isn't confirmed yet.* If signal stays empty with
-  your privilege 1 user, please say so in an issue.
+- If the controller doesn't allow the detail command for the user (a plain privilege 1
+  user), the integration stops asking for an hour and tries again; signal stays empty,
+  presence works as before.
 - None of this affects presence: home and away come from the client summary alone.
 
 ## Over SNMP
@@ -96,13 +130,18 @@ SNMP port (161), the AP name, and the **SNMP version**:
 The version decides which credentials are used, so switching between v2c and v3 later in
 the access point's settings needs no clearing of the other fields.
 
-Each minute the integration reads eight columns of the Airespace wireless MIB, which the
-9800 serves, all at the same time:
+Each minute the integration reads ten columns, all at the same time (about a second and
+a half on a C9800-CL with two APs):
 
 | Table | Columns |
 |---|---|
 | `bsnMobileStationTable` `1.3.6.1.4.1.14179.2.1.4.1` | the client's AP (`.4`), SSID (`.7`), state (`.23`, `Run`), protocol (`.25`) |
+| `bsnMobileStationStatsTable` `1.3.6.1.4.1.14179.2.1.6.1` | RSSI in dBm (`.1`) |
 | `bsnAPTable` `1.3.6.1.4.1.14179.2.2.1.1` | AP name (`.3`), location (`.4`), status (`.6`), model (`.16`) |
+| `cldcClientTable` `1.3.6.1.4.1.9.9.599.1.3.1.1` | seconds since the client associated (`.15`) |
+
+Which clients are there comes from the first table alone; the others only add their
+signal and connected time.
 
 ### An SNMPv3 user on the controller
 
@@ -112,7 +151,9 @@ the exact keywords for your release, e.g. which authentication algorithms it off
 
 ```
 snmp-server view ha-presence 1.3.6.1.4.1.14179.2.1.4 included
+snmp-server view ha-presence 1.3.6.1.4.1.14179.2.1.6 included
 snmp-server view ha-presence 1.3.6.1.4.1.14179.2.2.1 included
+snmp-server view ha-presence 1.3.6.1.4.1.9.9.599.1.3.1 included
 snmp-server group ha-presence v3 priv read ha-presence
 snmp-server user ha-presence ha-presence v3 auth sha <auth-key> priv aes 128 <priv-key>
 ```
@@ -133,7 +174,7 @@ wifi-ap-probe --type cisco_wlc_snmp --host <controller> --ap-name AP01 --snmp-ve
 
 It asks for the password or keys, reads the controller once and prints that AP's
 clients. Compare them with `show wireless client summary`. The probe reads once, so over
-SSH only up to 15 clients get a signal there.
+SSH only up to 15 clients get a signal there; over SNMP all of them do.
 
 ## Reports for other Cisco controllers
 

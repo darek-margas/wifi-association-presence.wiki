@@ -15,8 +15,8 @@ How each type is set up, what it reads and what to check:
 - [OpenWrt](OpenWrt): over SSH, from hostapd on ubus.
 - [D-Link DAP](D-Link-DAP): over the SSH console.
 - [MikroTik RouterOS](MikroTik-RouterOS) (experimental): over SSH, also CAPsMAN.
-- [Cisco Catalyst 9800](Cisco-Catalyst-9800) (experimental): lightweight Cisco APs
-  through their controller, over SSH or SNMP.
+- [Cisco Catalyst 9800](Cisco-Catalyst-9800): lightweight Cisco APs through their
+  controller, over SSH or SNMP (experimental).
 
 ## Help
 

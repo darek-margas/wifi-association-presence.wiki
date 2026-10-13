@@ -52,9 +52,11 @@
 
 - **Cisco over SSH:** signal arrives in turns, so give it two polls. After a roam it is
   empty until the client's next reading. If it stays empty for everyone, the user may not
-  be allowed `show wireless client mac-address <mac> detail`: presence keeps working, and
-  a user with that command allowed brings signal back.
-- **Cisco over SNMP:** no signal yet.
+  run `show wireless client mac-address <mac> detail` (a plain privilege 1 user can't):
+  presence keeps working; a parser view allowing that command brings signal, see
+  [Cisco Catalyst 9800](Cisco-Catalyst-9800).
+- **Cisco over SNMP:** the SNMP view must include the client statistics table
+  (`1.3.6.1.4.1.14179.2.1.6`), see [Cisco Catalyst 9800](Cisco-Catalyst-9800).
 - **D-Link DAP:** signal is in percent, not dBm.
 
 ## Someone shows away while at home
