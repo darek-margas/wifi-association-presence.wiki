@@ -141,7 +141,10 @@ a half on a C9800-CL with two APs):
 | `cldcClientTable` `1.3.6.1.4.1.9.9.599.1.3.1.1` | seconds since the client associated (`.15`) |
 
 Which clients are there comes from the first table alone; the others only add their
-signal and connected time.
+signal and connected time. If a read misses a client's signal or connected time, the
+last measured one on the same AP is shown for up to about two polls (the connected time
+counting on), then it is empty until the controller reports it again. After a reconnect
+the connected time starts again from the controller's new value.
 
 ### An SNMPv3 user on the controller
 
