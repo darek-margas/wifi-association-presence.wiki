@@ -7,10 +7,19 @@ The [README](https://github.com/darek-margas/wifi-association-presence#readme) h
 overview, installation, setup and the per-type notes. This wiki has the guides that are
 too long for it.
 
-## Guides
+## Access points
 
-- [Cisco Catalyst 9800](Cisco-Catalyst-9800): lightweight Cisco APs through their
-  controller, over SSH or SNMP, and what to set up on the controller.
+How each type is set up, what it reads and what to check:
+
+- [UniFi](UniFi): through Home Assistant's UniFi Network integration, no login needed.
+- [OpenWrt](OpenWrt): over SSH, from hostapd on ubus.
+- [D-Link DAP](D-Link-DAP): over the SSH console.
+- [MikroTik RouterOS](MikroTik-RouterOS) (experimental): over SSH, also CAPsMAN.
+- [Cisco Catalyst 9800](Cisco-Catalyst-9800) (experimental): lightweight Cisco APs
+  through their controller, over SSH or SNMP.
+
+## Help
+
 - [Troubleshooting](Troubleshooting): what the error messages mean and what to check.
 
 ## Elsewhere

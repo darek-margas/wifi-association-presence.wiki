@@ -1,7 +1,13 @@
 **[Home](Home)**
 
-**Guides**
+**Access points**
+- [UniFi](UniFi)
+- [OpenWrt](OpenWrt)
+- [D-Link DAP](D-Link-DAP)
+- [MikroTik RouterOS](MikroTik-RouterOS)
 - [Cisco Catalyst 9800](Cisco-Catalyst-9800)
+
+**Help**
 - [Troubleshooting](Troubleshooting)
 
 **Project**

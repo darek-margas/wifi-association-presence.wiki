@@ -1,0 +1,57 @@
+UniFi access points are read **through Home Assistant's own
+[UniFi Network](https://www.home-assistant.io/integrations/unifi/) integration**: no login
+to the access points and no credentials here. Any UniFi AP works, or a console or
+gateway with built-in Wi-Fi, as long as a UniFi Network application (UniFi OS console,
+Cloud Key or self-hosted) manages it and that integration is connected to it.
+**Confirmed** by a user on a UniFi Network controller.
+
+| | |
+|---|---|
+| Clients, SSID, band | ✓ (`ng` 2.4 GHz, `na` 5 GHz, `6e` 6 GHz) |
+| Signal | dBm |
+| Connected time | ✓ |
+| AP name, model, firmware, uptime, CPU, memory | shown on UniFi's own device for the AP |
+
+## Setup
+
+1. Set up Home Assistant's **UniFi Network** integration first, and check that your
+   access points appear as its devices.
+2. **Add access point → UniFi (via the UniFi Network integration)**, and pick the AP from
+   the list. One access point entry per physical AP; APs already added are left out of
+   the list, and switches are never in it.
+3. Put the AP's **UniFi device** in the right area: that is the area your tracked devices
+   report. No second device or AP sensors are created here, because UniFi's device
+   already has the client count, uptime, CPU and memory.
+
+The UniFi integration's own device trackers can stay enabled or be disabled; they are
+independent of this integration's trackers.
+
+## How it reads
+
+Each poll asks the controller once for its active client list (`stat/sta`), through the
+UniFi integration's existing session, and that one answer serves all of your UniFi
+access points. A wireless client belongs to the AP whose MAC the controller lists for it;
+wired clients are left out. The controller lists only connected clients, so a client is
+home while it is listed on any of your access points.
+
+An AP the controller reports as anything but connected (offline, upgrading,
+provisioning, not adopted, ...) counts as unreadable: its sensors show unavailable and
+its clients fall back to the grace period, as with any failing access point.
+
+## Testing
+
+The probe can't read UniFi on its own, since it reads through Home Assistant's UniFi
+integration. Check in Home Assistant instead: each UniFi access point's clients should
+match the clients list of that AP in the UniFi Network application.
+
+## Problems
+
+| Symptom | What to check |
+|---|---|
+| The list of access points is empty | The UniFi Network integration isn't set up or loaded, or all its APs are already added. |
+| `… is not an access point of any loaded UniFi Network integration` | The UniFi integration was removed or reloaded, or the AP was removed from the controller. |
+| `the controller reports the access point as …` | What the controller says, e.g. `disconnected`, `upgrading`; it recovers when the AP is back. |
+
+Without a controller in Home Assistant (UniFi APs managed elsewhere), reading each AP
+over SSH is on the [roadmap](https://github.com/darek-margas/wifi-association-presence#roadmap):
+a report with `wifi-ap-collect --profile unifi` helps.

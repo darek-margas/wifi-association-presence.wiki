@@ -1,0 +1,66 @@
+**MikroTik RouterOS** access points, routers with Wi-Fi and CAPsMAN controllers are read
+over SSH. **Experimental:** the connection and system details are confirmed on RouterOS
+7.20 (a CRS310 switch), but the client table follows MikroTik's documentation and hasn't
+been seen from a real MikroTik access point yet. If you have one, please try it and
+report (see below).
+
+| | |
+|---|---|
+| Clients, SSID, band | ✓ (from the registration table, or the Wi-Fi interface it names) |
+| Signal | dBm |
+| Connected time | ✓ |
+| Identity (name), board name (model), firmware, uptime, CPU, memory | ✓ (no location: RouterOS has no such setting) |
+
+## Setup
+
+1. Enable the SSH service (**IP → Services → ssh**) and allow Home Assistant's address.
+2. A user that may only read should be enough, e.g. one in the built-in `read` group
+   (it includes the `ssh` and `read` policies). *Not yet confirmed with a real access
+   point.*
+
+   ```
+   /user add name=ha-presence group=read password=<password>
+   ```
+
+3. **Add access point → MikroTik RouterOS (SSH)**: address, port 22, user and password.
+4. Put the access point in its area.
+
+## How it reads
+
+RouterOS runs each command sent as its own SSH exec request and returns just its
+output, so there is no interactive console. Each poll runs, on one connection:
+
+```
+/system identity print
+/system resource print
+/interface wifi print terse                        # RouterOS 7: SSID and band per interface
+/interface wifi registration-table print terse     # RouterOS 7 clients
+/interface wireless print terse                    # RouterOS 6 and older 7 devices
+/interface wireless registration-table print terse
+```
+
+A package that isn't installed answers "bad command name" and is skipped; the `wifi`
+package is used when present, else `wireless`. In the `wifi` package's table a client
+still authenticating has no `A` (authorized) flag and doesn't count yet. A registration
+table that exists but can't be read makes the access point unreadable rather than empty.
+
+A **CAPsMAN controller** lists the clients of all its CAPs, so as one access point entry
+it reports all of them as one: presence works, but not per room. Per-CAP areas would
+need the CAP each client is on; a report from a CAPsMAN setup would show whether that's
+possible.
+
+## Testing
+
+```
+pip install -U wifi-ap-associations
+wifi-ap-probe --type mikrotik_ssh --host <device> --username ha-presence
+```
+
+## Help confirm it
+
+If the clients don't match the registration table in WinBox or WebFig (**WiFi →
+Registration** with the `wifi` package, **Wireless → Registration** with `wireless`), or as a
+first confirmation either way: Collect access point report → SSH with the command list
+**MikroTik RouterOS**, then **Download diagnostics** and attach the file to an
+[issue](https://github.com/darek-margas/wifi-association-presence/issues) (check it for
+anything private first).
