@@ -1,10 +1,11 @@
 **MikroTik RouterOS** access points and routers with Wi-Fi are read over SSH, and so are
 **CAPsMAN controllers**, with one access point per CAP (see [CAPsMAN](#capsman) below).
-Both are **experimental**. Confirmed so far: system details on RouterOS 7.20 (a CRS310
-switch), clients on a cAP lite with the `wireless` package on RouterOS 7.24.4
-([#12](https://github.com/darek-margas/wifi-association-presence/issues/12)), and the
-registration-table format of the `wifi` package from a real CAPsMAN controller
-([#11](https://github.com/darek-margas/wifi-association-presence/issues/11)).
+Both are **confirmed** in Home Assistant on RouterOS 7.24.4: a cAP lite with the
+`wireless` package, with signal
+([#12](https://github.com/darek-margas/wifi-association-presence/issues/12)), and a CAPsMAN
+controller with two cAP ax on the `wifi` package
+([#11](https://github.com/darek-margas/wifi-association-presence/issues/11)); system details
+also on RouterOS 7.20 (a CRS310 switch).
 
 | | |
 |---|---|
@@ -58,7 +59,7 @@ table that exists but can't be read makes the access point unreadable rather tha
 With CAPsMAN the CAPs don't list their clients (their own registration table is
 empty): the controller lists the clients of all of them. Added as a plain MikroTik
 access point, the controller would put everyone in its own area. Instead, from
-0.9.0b1, use **Add access point → MikroTik CAP via CAPsMAN (SSH)** (experimental),
+0.9.0b1, use **Add access point → MikroTik CAP via CAPsMAN (SSH)**,
 once per CAP:
 
 - the controller's address, SSH port, user and password;
