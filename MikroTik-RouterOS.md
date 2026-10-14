@@ -113,7 +113,10 @@ stays open) and needs nothing on the router. Turn it off under **Configure** →
 **Instant arrivals** if you'd rather not keep the connection open.
 
 If the feed drops, the log says *Instant arrivals for … paused* once; it reconnects by
-itself and says when it works again. Polling every minute goes on meanwhile.
+itself and says when it works again. Polling every minute goes on meanwhile. While it's
+open it runs `/system identity print` once a minute to check the connection is alive
+(RouterOS doesn't answer the SSH keepalive; before 0.10.0b5 that dropped the feed every
+two minutes).
 
 To see what the router reports without Home Assistant:
 

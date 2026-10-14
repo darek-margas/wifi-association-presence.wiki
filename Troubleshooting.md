@@ -16,6 +16,8 @@
 
   Or, without a restart, **Enable debug logging** on the integration's page (it covers
   both from 0.10.0b4), reproduce, then **Disable debug logging** to download the log.
+  The Logs page itself lists only warnings and errors, so searching it finds no debug
+  lines: use ⋮ → **Show raw logs**, or the downloaded file.
   For instant arrivals it shows each line the access point sends, whether it asked for
   a refresh and why, and how long each poll took.
 
