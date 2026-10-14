@@ -102,8 +102,11 @@ and once on each CAPsMAN controller for all its CAPs:
 /interface wireless registration-table print follow-only terse
 ```
 
-Whenever it prints a client line, the integration polls at once, so an arrival shows in
-a few seconds instead of up to a minute. The poll decides who is there; departures
+Whenever it prints a client that joined or moved to another CAP or radio, the
+integration polls at once, so an arrival (or a move between rooms) shows in a few
+seconds instead of up to a minute. Lines for a client still authenticating, or one
+re-authenticating on the same interface, are ignored, so a restless device doesn't make
+it poll over and over. The poll decides who is there; departures
 still wait for the grace period. It uses the same SSH login (one more connection that
 stays open) and needs nothing on the router. Turn it off under **Configure** →
 **Instant arrivals** if you'd rather not keep the connection open.
