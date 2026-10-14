@@ -39,9 +39,13 @@ output, so there is no interactive console. Each poll runs, on one connection:
 /interface wifi registration-table print terse     # RouterOS 7 clients
 /interface wireless print terse                    # RouterOS 6 and older 7 devices
 /interface wireless registration-table print terse
+/interface wireless registration-table print stats terse  # signal and uptime of wireless clients
 ```
 
-A package that isn't installed answers "bad command name" and is skipped. Both
+A package that isn't installed answers "bad command name" and is skipped. The
+`wireless` package leaves signal and uptime out of `print terse`; they are read with
+`/interface wireless registration-table print stats terse` (from 0.9.0b2) and matched
+by MAC. Both
 packages are read and their clients combined: recent RouterOS ships the `wifi` package
 built in, so it answers (with nothing) even where every radio runs `wireless`, e.g. a cAP
 lite on 7.24.4. A client on an extra SSID (a virtual interface, `master-interface=`) gets
@@ -54,7 +58,7 @@ table that exists but can't be read makes the access point unreadable rather tha
 With CAPsMAN the CAPs don't list their clients (their own registration table is
 empty): the controller lists the clients of all of them. Added as a plain MikroTik
 access point, the controller would put everyone in its own area. Instead, from
-0.9.0b1, use **Add access point → MikroTik CAPsMAN controller (SSH)** (experimental),
+0.9.0b1, use **Add access point → MikroTik CAP via CAPsMAN (SSH)** (experimental),
 once per CAP:
 
 - the controller's address, SSH port, user and password;
