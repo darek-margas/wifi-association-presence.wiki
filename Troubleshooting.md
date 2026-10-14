@@ -11,7 +11,13 @@
   logger:
     logs:
       custom_components.wifi_association_presence: debug
+      wifi_ap_associations: debug
   ```
+
+  Or, without a restart, **Enable debug logging** on the integration's page (it covers
+  both from 0.10.0b4), reproduce, then **Disable debug logging** to download the log.
+  For instant arrivals it shows each line the access point sends, whether it asked for
+  a refresh and why, and how long each poll took.
 
 - **Diagnostics:** Settings → Devices & services → Wi-Fi Association Presence → ⋮ on the
   hub → **Download diagnostics**. It holds the setup (without passwords) and the last

@@ -105,8 +105,9 @@ and once on each CAPsMAN controller for all its CAPs:
 Whenever it prints a client that joined or moved to another CAP or radio, the
 integration polls at once, so an arrival (or a move between rooms) shows in a few
 seconds instead of up to a minute. Lines for a client still authenticating, or one
-re-authenticating on the same interface, are ignored, so a restless device doesn't make
-it poll over and over. The poll decides who is there; departures
+the last poll already saw re-authenticating on the same interface, are ignored, so a
+restless device doesn't make it poll over and over; a device that had left counts at
+once when it comes back (from 0.10.0b4). The poll decides who is there; departures
 still wait for the grace period. It uses the same SSH login (one more connection that
 stays open) and needs nothing on the router. Turn it off under **Configure** →
 **Instant arrivals** if you'd rather not keep the connection open.
@@ -120,7 +121,12 @@ To see what the router reports without Home Assistant:
 wifi-ap-probe --type mikrotik_ssh --host <device> --username ha-presence --watch
 ```
 
-It prints the time and client count for every change until Ctrl+C.
+It prints the time and client count for every change until Ctrl+C. Add `--debug` to
+see, with timestamps, each line the router sends and whether it would poll for it:
+note the time the phone joins, and compare it with the time its line shows up.
+
+In Home Assistant the same shows with **Enable debug logging** on the integration's
+page (see [Troubleshooting](Troubleshooting)).
 
 ## Testing
 
