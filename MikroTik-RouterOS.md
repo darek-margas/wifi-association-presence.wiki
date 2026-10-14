@@ -44,8 +44,8 @@ output, so there is no interactive console. Each poll runs, on one connection:
 
 A package that isn't installed answers "bad command name" and is skipped. The
 `wireless` package leaves signal and uptime out of `print terse`; they are read with
-`/interface wireless registration-table print stats terse` (from 0.9.0b2) and matched
-by MAC. Both
+`/interface wireless registration-table print stats terse` (from 0.9.0b3; it prints each
+client over several lines, which are joined) and matched by MAC. Both
 packages are read and their clients combined: recent RouterOS ships the `wifi` package
 built in, so it answers (with nothing) even where every radio runs `wireless`, e.g. a cAP
 lite on 7.24.4. A client on an extra SSID (a virtual interface, `master-interface=`) gets
