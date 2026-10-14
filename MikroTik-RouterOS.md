@@ -92,6 +92,33 @@ doesn't list, or that isn't in state `Ok`, shows as unavailable rather than empt
 This is for CAPsMAN of the `wifi` package (RouterOS 7). The older `/caps-man` of the
 `wireless` package isn't covered yet; a report from one is welcome in #11.
 
+## Instant arrivals (experimental)
+
+From 0.10.0b1 the integration keeps a change feed open on each MikroTik access point,
+and once on each CAPsMAN controller for all its CAPs:
+
+```
+/interface wifi registration-table print follow-only terse
+/interface wireless registration-table print follow-only terse
+```
+
+Whenever it prints a client line, the integration polls at once, so an arrival shows in
+a few seconds instead of up to a minute. The poll decides who is there; departures
+still wait for the grace period. It uses the same SSH login (one more connection that
+stays open) and needs nothing on the router. Turn it off under **Configure** →
+**Instant arrivals** if you'd rather not keep the connection open.
+
+If the feed drops, the log says *Instant arrivals for … paused* once; it reconnects by
+itself and says when it works again. Polling every minute goes on meanwhile.
+
+To see what the router reports without Home Assistant:
+
+```
+wifi-ap-probe --type mikrotik_ssh --host <device> --username ha-presence --watch
+```
+
+It prints the time and client count for every change until Ctrl+C.
+
 ## Testing
 
 ```
