@@ -3,7 +3,8 @@ UniFi access points are read **through Home Assistant's own
 to the access points and no credentials here. Any UniFi AP works, or a console or
 gateway with built-in Wi-Fi, as long as a UniFi Network application (UniFi OS console,
 Cloud Key or self-hosted) manages it and that integration is connected to it.
-**Confirmed** by a user on a UniFi Network controller.
+**Confirmed** by a user on a UniFi Network controller. Instant arrivals are in beta:
+testers wanted in the [UniFi discussion](https://github.com/darek-margas/wifi-association-presence/discussions/13).
 
 | | |
 |---|---|

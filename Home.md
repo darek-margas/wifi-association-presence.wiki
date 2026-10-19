@@ -22,6 +22,9 @@ How each type is set up, what it reads and what to check:
 ## Help
 
 - [Troubleshooting](Troubleshooting): what the error messages mean and what to check.
+- [Discussions](https://github.com/darek-margas/wifi-association-presence/discussions): one per type of access point, with news, betas to test and
+  questions: [UniFi](https://github.com/darek-margas/wifi-association-presence/discussions/13), [OpenWrt](https://github.com/darek-margas/wifi-association-presence/discussions/14), [MikroTik](https://github.com/darek-margas/wifi-association-presence/discussions/9),
+  [Cisco](https://github.com/darek-margas/wifi-association-presence/discussions/5), and [TP-Link Omada](https://github.com/darek-margas/wifi-association-presence/discussions/4) (not supported yet, data needed).
 
 ## Elsewhere
 

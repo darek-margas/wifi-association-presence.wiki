@@ -14,5 +14,6 @@
 - [README](https://github.com/darek-margas/wifi-association-presence#readme)
 - [Releases](https://github.com/darek-margas/wifi-association-presence/releases)
 - [Issues](https://github.com/darek-margas/wifi-association-presence/issues)
+- [Discussions](https://github.com/darek-margas/wifi-association-presence/discussions)
 - [Library](https://github.com/darek-margas/wifi-ap-associations)
 - [Writing a driver](https://github.com/darek-margas/wifi-ap-associations/wiki/Writing-a-driver)

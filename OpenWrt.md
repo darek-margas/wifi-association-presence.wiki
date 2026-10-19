@@ -2,7 +2,8 @@ Any access point or router running **OpenWrt** with its standard hostapd (`wpad-
 `wpad-*`) is read over SSH, from hostapd's own lists on ubus. **Verified** on OpenWrt
 25.12.5 end to end in Home Assistant and on 22.03.7, in VMs with simulated radios
 ([how](https://github.com/darek-margas/wifi-association-presence/blob/main/docs/openwrt-vm-test.md));
-reports from physical routers are welcome.
+reports from physical routers are welcome in the
+[OpenWrt discussion](https://github.com/darek-margas/wifi-association-presence/discussions/14), where instant arrivals for OpenWrt will be announced.
 
 | | |
 |---|---|

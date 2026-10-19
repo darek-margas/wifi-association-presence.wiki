@@ -147,3 +147,6 @@ first confirmation either way: Collect access point report → SSH with the comm
 **MikroTik RouterOS**, then **Download diagnostics** and attach the file to an
 [issue](https://github.com/darek-margas/wifi-association-presence/issues) (check it for
 anything private first).
+
+News, questions and reports from other RouterOS versions and hardware: the
+[MikroTik discussion](https://github.com/darek-margas/wifi-association-presence/discussions/9).

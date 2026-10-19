@@ -190,7 +190,8 @@ tables) or *Cisco wireless controller* (those plus Cisco's AP and WLAN MIBs). Th
 issue.
 
 Support for the 9800 came from [issue #10](https://github.com/darek-margas/wifi-association-presence/issues/10):
-thanks to its reporter for the reports and the testing.
+thanks to its reporter for the reports and the testing. News and questions, including
+other Cisco controllers: the [Cisco discussion](https://github.com/darek-margas/wifi-association-presence/discussions/5).
 
 ## Location shows Unknown
 
