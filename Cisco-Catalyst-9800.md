@@ -4,7 +4,7 @@ integration reads the controller, and you add **one access point per Cisco AP**,
 with the controller's address and login plus the AP's name on the controller.
 
 Both are confirmed on a C9800-CL (IOS-XE 17.15.5) in Home Assistant: SSH with a
-restricted parser view, SNMP (v3) from 0.10.0b7 no longer experimental.
+restricted parser view, SNMP (v3) no longer experimental from 0.10.0.
 
 |  | SSH | SNMP |
 |---|---|---|

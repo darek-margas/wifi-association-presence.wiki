@@ -92,9 +92,9 @@ doesn't list, or that isn't in state `Ok`, shows as unavailable rather than empt
 This is for CAPsMAN of the `wifi` package (RouterOS 7). The older `/caps-man` of the
 `wireless` package isn't covered yet; a report from one is welcome in #11.
 
-## Instant arrivals (experimental)
+## Instant arrivals
 
-From 0.10.0b1 the integration keeps a change feed open on each MikroTik access point,
+From 0.10.0 the integration keeps a change feed open on each MikroTik access point,
 and once on each CAPsMAN controller for all its CAPs:
 
 ```
