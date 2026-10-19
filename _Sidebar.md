@@ -6,6 +6,7 @@
 - [D-Link DAP](D-Link-DAP)
 - [MikroTik RouterOS](MikroTik-RouterOS)
 - [Cisco Catalyst 9800](Cisco-Catalyst-9800)
+- [TP-Link Omada](TP-Link-Omada)
 
 **Help**
 - [Troubleshooting](Troubleshooting)
