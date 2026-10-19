@@ -69,7 +69,7 @@ With debug logging on, each event that asks for a poll shows as
 
 If the event line shows but the phone still turns home only on the next regular poll,
 the controller hadn't listed it yet when it sent the event; please say so. Report in the
-[UniFi discussion](https://github.com/darek-margas/wifi-association-presence/discussions)
+[UniFi discussion](https://github.com/darek-margas/wifi-association-presence/discussions/13)
 with your controller (UDM, Cloud Key, self-hosted Network application) and its version,
 and whether *Instant arrivals … paused* appeared in the log.
 

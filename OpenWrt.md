@@ -57,6 +57,10 @@ wifi-ap-probe --type openwrt_ssh --host <router> --username root
 It asks for the password and prints the associated clients with band, signal and SSID.
 Compare with **Network → Wireless** (Associated Stations) in LuCI.
 
+On a real router? Please report the model, OpenWrt version and whether the clients
+match in the [OpenWrt discussion](https://github.com/darek-margas/wifi-association-presence/discussions/14),
+where instant arrivals for OpenWrt will be announced too.
+
 ## Problems
 
 | Symptom | What to check |
