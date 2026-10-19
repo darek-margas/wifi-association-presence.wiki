@@ -87,6 +87,7 @@ where instant arrivals for OpenWrt will be announced too.
 | Symptom | What to check |
 |---|---|
 | `ash: ubus: not found` or no hostapd objects | Not a standard OpenWrt image, or hostapd isn't running (Wi-Fi disabled). |
+| `No Wi-Fi interface on ubus (hostapd not running: Wi-Fi off or restarting)` | Seen for a moment while Wi-Fi reloads (a change in LuCI, `wifi`); the AP is unavailable for that poll and its clients stay home. If it stays, Wi-Fi is off on the router (a Wi-Fi schedule turns it off too). |
 | Clients but no SSID or signal | OpenWrt 19.07 or older (see the table above). |
 | Login rejected | `root` has no password, or password login over SSH is disabled (**System → Administration → SSH Access**). |
 
