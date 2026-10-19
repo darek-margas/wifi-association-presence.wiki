@@ -49,6 +49,30 @@ instead of up to a minute. Nothing to set up and no extra connection; **Configur
 With debug logging on, each event that asks for a poll shows as
 `UniFi <AP MAC>: EVT_WU_Connected for <client>, polling`.
 
+### Help test it
+
+1. In HACS turn on *Show beta versions* for Wi-Fi Association Presence, install
+   0.11.0b1 and restart.
+2. **Arrivals:** turn Wi-Fi off on a tracked phone, wait until it shows away, turn it on
+   again and time how long until it shows home: a few seconds, not up to a minute. Try
+   it a few times.
+3. **Roaming** (two or more APs): walk from one to another; the phone's **Access point**
+   sensor should follow within seconds.
+4. **The log:** on the integration's page **Enable debug logging**, repeat the arrival
+   test, then **Disable debug logging** to download the log. The lines that matter:
+
+   ```
+   UniFi <AP MAC>: EVT_WU_Connected for <phone MAC>, polling
+   Change reported: asking for a refresh
+   Polled N access point(s) in X s
+   ```
+
+If the event line shows but the phone still turns home only on the next regular poll,
+the controller hadn't listed it yet when it sent the event; please say so. Report in the
+[UniFi discussion](https://github.com/darek-margas/wifi-association-presence/discussions)
+with your controller (UDM, Cloud Key, self-hosted Network application) and its version,
+and whether *Instant arrivals … paused* appeared in the log.
+
 ## Testing
 
 The probe can't read UniFi on its own, since it reads through Home Assistant's UniFi
