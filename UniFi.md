@@ -38,6 +38,17 @@ An AP the controller reports as anything but connected (offline, upgrading,
 provisioning, not adopted, ...) counts as unreadable: its sensors show unavailable and
 its clients fall back to the grace period, as with any failing access point.
 
+## Instant arrivals (0.11.0 beta)
+
+From 0.11.0b1 the integration listens to the controller's events, which the UniFi
+Network integration already receives: when a client joins one of your UniFi access
+points, roams to it or changes radio, it polls at once, so an arrival shows in seconds
+instead of up to a minute. Nothing to set up and no extra connection; **Configure** →
+**Instant arrivals** turns it off. Departures still wait for the grace period.
+
+With debug logging on, each event that asks for a poll shows as
+`UniFi <AP MAC>: EVT_WU_Connected for <client>, polling`.
+
 ## Testing
 
 The probe can't read UniFi on its own, since it reads through Home Assistant's UniFi
