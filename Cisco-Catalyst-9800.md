@@ -3,10 +3,10 @@ themselves: their **Catalyst 9800 controller** does, for all of them at once. So
 integration reads the controller, and you add **one access point per Cisco AP**, each
 with the controller's address and login plus the AP's name on the controller.
 
-Both are in the 0.8.0 betas (in HACS, turn on *Show beta versions*). SSH is confirmed;
-SNMP is still **experimental**.
+Both are confirmed on a C9800-CL (IOS-XE 17.15.5) in Home Assistant: SSH with a
+restricted parser view, SNMP (v3) from 0.10.0b7 no longer experimental.
 
-|  | SSH | SNMP (experimental) |
+|  | SSH | SNMP |
 |---|---|---|
 | Presence, SSID, band | ✓ | ✓ |
 | AP name, model, location | ✓ | ✓ |
@@ -191,3 +191,10 @@ issue.
 
 Support for the 9800 came from [issue #10](https://github.com/darek-margas/wifi-association-presence/issues/10):
 thanks to its reporter for the reports and the testing.
+
+## Location shows Unknown
+
+The **Location** sensor shows what the controller has as the AP's location. An AP left at
+Cisco's *default location* counts as having none, so the sensor shows Unknown. Set one
+on the controller (`ap name AP01 location Hallway`, or the AP's page in the web UI) and
+it shows from the next poll.

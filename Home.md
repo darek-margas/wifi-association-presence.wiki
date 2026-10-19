@@ -17,7 +17,7 @@ How each type is set up, what it reads and what to check:
 - [MikroTik RouterOS](MikroTik-RouterOS): over SSH, and CAPsMAN with one
   access point per CAP.
 - [Cisco Catalyst 9800](Cisco-Catalyst-9800): lightweight Cisco APs through their
-  controller, over SSH or SNMP (experimental).
+  controller, over SSH or SNMP.
 
 ## Help
 
