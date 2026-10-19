@@ -77,6 +77,25 @@
   addresses for it if the phone offers that.
 - Some devices leave Wi-Fi when idle (e.g. power saving on some tablets or IoT devices);
   presence can only see what the access point lists.
+- **Fast departure** on? It makes such drops show as away; see below.
+
+## Fast departure
+
+Off by default (**Configure → Fast departure**, seconds; 0 = off). Departures normally
+wait for the grace period, because phones leave Wi-Fi and come back all the time: a
+switch between networks takes under a second, some devices reconnect every few minutes
+after a minute away, and access points drop idle clients themselves.
+
+With fast departure on, when an access point reports that a client left it (OpenWrt,
+D-Link DAP and UniFi report that; MikroTik doesn't), a device missing from it in the next
+poll is away that many seconds after the report instead of after the grace period:
+leaving shows in, say, 30-60 s instead of 3 minutes.
+
+The price: the report doesn't say which client left, and a device that drops off for
+longer than the fast departure time and comes back (power saving, a reconnect) shows
+away in between, and arrives again. Turn it on for people who come and go, and keep the
+fast departure time comfortably above how long your devices drop off; the Short drops
+today sensors show how often that happens.
 
 Still stuck? Open an [issue](https://github.com/darek-margas/wifi-association-presence/issues)
 with the log lines and, if relevant, the diagnostics file (check it for anything private
