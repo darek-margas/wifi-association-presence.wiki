@@ -3,7 +3,7 @@ Any access point or router running **OpenWrt** with its standard hostapd (`wpad-
 25.12.5 end to end in Home Assistant and on 22.03.7, in VMs with simulated radios
 ([how](https://github.com/darek-margas/wifi-association-presence/blob/main/docs/openwrt-vm-test.md));
 reports from physical routers are welcome in the
-[OpenWrt discussion](https://github.com/darek-margas/wifi-association-presence/discussions/14), where instant arrivals for OpenWrt will be announced.
+[OpenWrt discussion](https://github.com/darek-margas/wifi-association-presence/discussions/14).
 
 | | |
 |---|---|
@@ -47,6 +47,26 @@ home yet. This is what Home Assistant's own ubus tracker does as well.
 
 A radio whose client list can't be read makes the whole access point unreadable rather
 than dropping that radio's clients, so a broken read never looks like everyone leaving.
+
+## Instant arrivals (0.11.0 beta)
+
+From 0.11.0b2 the integration keeps hostapd's event feed open on each OpenWrt access
+point (`ubus subscribe` on its `hostapd.*` objects, over the same SSH login): when a
+client joins any radio or SSID, it polls at once, so an arrival shows in seconds instead
+of up to a minute. Nothing to install on the router; **Configure** → **Instant
+arrivals** turns it off. Departures still wait for the grace period.
+
+- A Wi-Fi reload (`wifi`, a change in LuCI) is noticed at once and the feed is opened
+  again.
+- On OpenWrt 22.03 and older hostapd builds, which don't report a client as authorized,
+  it polls 2 s after the client associates.
+- Nothing is left running on the router when the connection drops: each command stops
+  itself within 15 s.
+
+With debug logging on, the lines to look for are
+`hostapd: <client> authorized on phy0-ap0, polling` and `Change reported: asking for a
+refresh`. Reports from real routers are welcome in the
+[OpenWrt discussion](https://github.com/darek-margas/wifi-association-presence/discussions/14).
 
 ## Testing
 
