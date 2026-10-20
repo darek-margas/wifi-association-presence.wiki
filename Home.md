@@ -20,6 +20,8 @@ How each type is set up, what it reads and what to check:
   controller, over SSH or SNMP.
 - [TP-Link Omada](TP-Link-Omada): through Home Assistant's TP-Link Omada integration,
   no login needed (experimental).
+- [TP-Link EAP, standalone](TP-Link-EAP): EAPs without a controller, over SNMP
+  (experimental).
 
 ## Help
 

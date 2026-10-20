@@ -7,6 +7,7 @@
 - [MikroTik RouterOS](MikroTik-RouterOS)
 - [Cisco Catalyst 9800](Cisco-Catalyst-9800)
 - [TP-Link Omada](TP-Link-Omada)
+- [TP-Link EAP, standalone](TP-Link-EAP)
 
 **Help**
 - [Troubleshooting](Troubleshooting)

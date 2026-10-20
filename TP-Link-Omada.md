@@ -2,7 +2,8 @@ TP-Link Omada access points (EAP) are read **through Home Assistant's own
 [TP-Link Omada](https://www.home-assistant.io/integrations/tplink_omada/) integration**:
 no login here, as for UniFi. Any EAP works that an Omada controller manages (the
 software controller, an OC200/OC300, or a router with a built-in controller), as long as
-that integration is set up and connected to it.
+that integration is set up and connected to it. EAPs running standalone, without a
+controller: see [TP-Link EAP, standalone](TP-Link-EAP).
 
 **Experimental** (0.11.0b3): written from the data Home Assistant's Omada integration is
 tested with, not yet run on a real controller. Testers wanted in the
