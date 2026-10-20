@@ -63,3 +63,4 @@ table: please attach a report (**Collect access point report** → SNMP, then Do
 | `No SNMP response received before timeout` | SNMP isn't enabled on the EAP, the address or port is wrong, or the community is wrong (v2c gets no answer at all with a wrong community). |
 | `SNMPv3 user or keys rejected` | The v3 user, keys or algorithms don't match the EAP's. |
 | `no TP-Link EAP client table ... on this device` | Another model or firmware without this table; a report helps add it. |
+| `the EAP counts N client(s) but its client table gave no readable MAC` | The table didn't answer, or holds MACs in a form not known yet. The devices stay home within the grace period meanwhile. If it repeats, attach a report. |
