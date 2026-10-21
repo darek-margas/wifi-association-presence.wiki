@@ -70,7 +70,7 @@ With debug logging on, each event that asks for a poll shows as
 
 ## Coming from 0.11
 
-An access point added before 0.12 has no controller login: after the update it shows
+**Breaking change in 0.12.** An access point added before 0.12 has no controller login: after the update it shows
 unavailable, its devices count as away after the grace period, and a **repair notice**
 (Settings → Repairs) names it. Open **Settings → Devices & services → Wi-Fi Association
 Presence**, find it under the access points, choose **Reconfigure**, and enter the

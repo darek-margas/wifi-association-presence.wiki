@@ -49,7 +49,7 @@ it has been connected. An AP the controller doesn't show as connected is *unavai
 
 ## Coming from 0.11
 
-An EAP added before 0.12 has no controller login: after the update it shows unavailable
+**Breaking change in 0.12.** An EAP added before 0.12 has no controller login: after the update it shows unavailable
 and a **repair notice** (Settings → Repairs) names it. **Reconfigure** it (Settings →
 Devices & services → Wi-Fi Association Presence → the access point) with the
 controller's address, port, account and site; its MAC stays. Its new device starts in the
