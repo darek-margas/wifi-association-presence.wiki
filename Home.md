@@ -11,15 +11,15 @@ too long for it.
 
 How each type is set up, what it reads and what to check:
 
-- [UniFi](UniFi): through Home Assistant's UniFi Network integration, no login needed.
+- [UniFi](UniFi): through the UniFi Network controller, with a local account.
 - [OpenWrt](OpenWrt): over SSH, from hostapd on ubus.
 - [D-Link DAP](D-Link-DAP): over the SSH console.
 - [MikroTik RouterOS](MikroTik-RouterOS): over SSH, and CAPsMAN with one
   access point per CAP.
 - [Cisco Catalyst 9800](Cisco-Catalyst-9800): lightweight Cisco APs through their
   controller, over SSH or SNMP.
-- [TP-Link Omada](TP-Link-Omada): through Home Assistant's TP-Link Omada integration,
-  no login needed (experimental).
+- [TP-Link Omada](TP-Link-Omada): through the Omada controller, with a local account
+  (experimental).
 - [TP-Link EAP, standalone](TP-Link-EAP): EAPs without a controller, over SNMP
   (experimental).
 
