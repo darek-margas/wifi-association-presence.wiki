@@ -43,7 +43,7 @@ These units only offer old SSH algorithms (`diffie-hellman-group14-sha1`,
 `diffie-hellman-group1-sha1`, `ssh-rsa`, CBC ciphers). The driver allows them for D-Link
 only; every other type uses current algorithms.
 
-## Instant arrivals (SNMP traps, 0.11.0 beta)
+## Instant arrivals (SNMP traps)
 
 A DAP can't be followed over SSH (its CLI has no way to watch for changes), but it sends
 an **SNMP trap** the moment a client joins or leaves. With a trap server set to Home

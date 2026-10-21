@@ -48,9 +48,9 @@ home yet. This is what Home Assistant's own ubus tracker does as well.
 A radio whose client list can't be read makes the whole access point unreadable rather
 than dropping that radio's clients, so a broken read never looks like everyone leaving.
 
-## Instant arrivals (0.11.0 beta)
+## Instant arrivals
 
-From 0.11.0b2 the integration keeps hostapd's event feed open on each OpenWrt access
+Since 0.11.0 the integration keeps hostapd's event feed open on each OpenWrt access
 point (`ubus subscribe` on its `hostapd.*` objects, over the same SSH login): when a
 client joins any radio or SSID, it polls at once, so an arrival shows in seconds instead
 of up to a minute. Nothing to install on the router; **Configure** → **Instant

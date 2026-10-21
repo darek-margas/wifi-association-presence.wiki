@@ -3,8 +3,8 @@ TP-Link EAP access points that run **standalone**, without an Omada controller, 
 or a router with one built in) are better added as [TP-Link Omada](TP-Link-Omada): that
 gives signal and band too.
 
-**Experimental** (0.11.0b9): built from an EAP670's reports (firmware 1.3.13), not yet
-polled by a real installation. Testers wanted in the
+**Experimental** (since 0.11.0): built from an EAP670's reports (firmware 1.3.13) and
+confirmed on that EAP670 by its owner; other models not yet. Testers wanted in the
 [Omada discussion](https://github.com/darek-margas/wifi-association-presence/discussions/4).
 
 | | |
@@ -24,7 +24,7 @@ empty for devices on these EAPs.
    v2c set a read-only community (the *Get Community*); for v3, a user with
    authentication and privacy. Use v3 if the network isn't trusted: v2c sends the
    community unencrypted.
-2. Install 0.11.0b9 (in HACS, *Show beta versions*) and restart.
+2. Update to 0.11.0 or later and restart.
 3. On this integration's page: **Add access point** → **TP-Link EAP, standalone (SNMP)**
    → the EAP's address, SNMP version and the community or the v3 user and keys. One
    entry per EAP.

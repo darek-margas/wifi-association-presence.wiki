@@ -5,7 +5,7 @@ software controller, an OC200/OC300, or a router with a built-in controller), as
 that integration is set up and connected to it. EAPs running standalone, without a
 controller: see [TP-Link EAP, standalone](TP-Link-EAP).
 
-**Experimental** (0.11.0b3): written from the data Home Assistant's Omada integration is
+**Experimental** (since 0.11.0): written from the data Home Assistant's Omada integration is
 tested with, not yet run on a real controller. Testers wanted in the
 [Omada discussion](https://github.com/darek-margas/wifi-association-presence/discussions/4).
 
@@ -22,7 +22,7 @@ tested with, not yet run on a real controller. Testers wanted in the
 
 1. Set up the **TP-Link Omada** integration (Settings → Devices & services) if it isn't
    yet, with the site that has your access points.
-2. Install 0.11.0b3 (in HACS, *Show beta versions*) and restart.
+2. Update to 0.11.0 or later and restart.
 3. On this integration's page: **Add access point** → **TP-Link Omada (via the TP-Link
    Omada integration)** → pick the access point from the list. One entry per EAP.
 4. Give the EAP's device (the one the Omada integration made) an area, and the tracked

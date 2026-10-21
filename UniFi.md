@@ -39,9 +39,9 @@ An AP the controller reports as anything but connected (offline, upgrading,
 provisioning, not adopted, ...) counts as unreadable: its sensors show unavailable and
 its clients fall back to the grace period, as with any failing access point.
 
-## Instant arrivals (0.11.0 beta)
+## Instant arrivals
 
-From 0.11.0b1 the integration listens to the controller's events, which the UniFi
+Since 0.11.0 the integration listens to the controller's events, which the UniFi
 Network integration already receives: when a client joins one of your UniFi access
 points, roams to it or changes radio, it polls at once, so an arrival shows in seconds
 instead of up to a minute. Nothing to set up and no extra connection; **Configure** →
@@ -52,8 +52,7 @@ With debug logging on, each event that asks for a poll shows as
 
 ### Help test it
 
-1. In HACS turn on *Show beta versions* for Wi-Fi Association Presence, install
-   0.11.0b1 and restart.
+1. Update to 0.11.0 or later and restart.
 2. **Arrivals:** turn Wi-Fi off on a tracked phone, wait until it shows away, turn it on
    again and time how long until it shows home: a few seconds, not up to a minute. Try
    it a few times.
