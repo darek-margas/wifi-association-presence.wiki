@@ -10,6 +10,8 @@ reports from physical routers are welcome in the
 | Clients, SSID, band | ✓ (band from the radio's frequency: 2.4, 5 or 6 GHz) |
 | Signal | dBm |
 | Name, model, firmware, hardware, uptime, memory | ✓ (no CPU %: OpenWrt reports only load averages; no location setting) |
+| Instant arrivals | ✓ (hostapd's events over the same SSH login) |
+| [Fast departure](Troubleshooting#fast-departure) | ✓ (it reports clients leaving) |
 
 What you get depends on the release:
 

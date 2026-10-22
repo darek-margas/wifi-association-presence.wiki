@@ -14,6 +14,7 @@ confirmed on that EAP670 by its owner; other models not yet. Testers wanted in t
 | AP name, model | ✓ (system name; model from the system description) |
 | Firmware, uptime, CPU, memory, location | — |
 | Instant arrivals | — |
+| [Fast departure](Troubleshooting#fast-departure) | — (polled only, no leave reports; departures follow the grace period) |
 
 So it does presence and which AP a device is on; the signal and coverage sensors stay
 empty for devices on these EAPs.

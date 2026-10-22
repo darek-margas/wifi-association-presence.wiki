@@ -86,10 +86,26 @@ wait for the grace period, because phones leave Wi-Fi and come back all the time
 switch between networks takes under a second, some devices reconnect every few minutes
 after a minute away, and access points drop idle clients themselves.
 
-With fast departure on, when an access point reports that a client left it (OpenWrt,
-D-Link DAP and UniFi report that; MikroTik doesn't), a device missing from it in the next
-poll is away that many seconds after the report instead of after the grace period:
-leaving shows in, say, 30-60 s instead of 3 minutes.
+With fast departure on, when an access point reports that a client left it, a device
+missing from it in the next poll is away that many seconds after the report instead of
+after the grace period: leaving shows in, say, 30-60 s instead of 3 minutes.
+
+It works with any vendor whose access points **report a client leaving**, which not all
+do. Where they don't, nothing changes: departures there follow the grace period.
+
+| Access point type | Reports a client leaving | So fast departure |
+|---|---|---|
+| OpenWrt | ✓ (hostapd's disassociation and deauthentication events) | works |
+| D-Link DAP | ✓ (SNMP trap, once its trap server is set to Home Assistant) | works |
+| UniFi | ✓ (the controller's disconnect and roam events) | works |
+| MikroTik RouterOS, CAPsMAN | — (its feed reports joins and moves only) | no effect |
+| Cisco Catalyst 9800 | — (polled only) | no effect |
+| TP-Link Omada | — (the controller has no event feed) | no effect |
+| TP-Link EAP, standalone (SNMP) | — (polled only) | no effect |
+
+Two more conditions: **Instant arrivals** must be on, as the leave reports come over the
+same feed; and in a setup mixing types, only a device last seen on an access point that
+reports leaves can leave early.
 
 The price: the report doesn't say which client left, and a device that drops off for
 longer than the fast departure time and comes back (power saving, a reconnect) shows

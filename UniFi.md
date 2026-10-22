@@ -12,6 +12,7 @@ Network application 10.0.
 | Connected time | ✓ |
 | AP name, model, firmware, uptime, CPU, memory | ✓ |
 | Instant arrivals | ✓ (the controller's events) |
+| [Fast departure](Troubleshooting#fast-departure) | ✓ (its disconnect and roam events) |
 
 Until 0.12 this type read through Home Assistant's own UniFi Network integration, without
 a login here. Home Assistant's review for the default HACS list asked custom integrations

@@ -16,6 +16,7 @@ controller 5.15, but nobody has run it with access points yet. Testers wanted in
 | AP name, model, firmware, uptime, CPU, memory | ✓ |
 | Location | — |
 | Instant arrivals | — (the controller has no event feed for them) |
+| [Fast departure](Troubleshooting#fast-departure) | — (no leave reports either; departures follow the grace period) |
 
 Until 0.12 this type read through Home Assistant's own TP-Link Omada integration, without
 a login here. Home Assistant's review for the default HACS list asked custom integrations

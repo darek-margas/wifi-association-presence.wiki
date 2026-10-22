@@ -13,6 +13,8 @@ also on RouterOS 7.20 (a CRS310 switch).
 | Signal | dBm |
 | Connected time | ✓ |
 | Identity (name), board name (model), firmware, uptime, CPU, memory | ✓ (no location: RouterOS has no such setting) |
+| Instant arrivals | ✓ (its registration table's feed) |
+| [Fast departure](Troubleshooting#fast-departure) | — (the feed reports joins and moves, not leaves) |
 
 ## Setup
 

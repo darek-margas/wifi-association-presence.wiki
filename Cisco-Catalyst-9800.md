@@ -12,6 +12,8 @@ restricted parser view, SNMP (v3) no longer experimental from 0.10.0.
 | AP name, model, location | ✓ | ✓ |
 | Signal (dBm) | ✓, each client refreshed about every 2 minutes | ✓, every client every poll |
 | Connected time | ✓ | ✓ |
+| Instant arrivals | — | — |
+| [Fast departure](Troubleshooting#fast-departure) | — (polled only) | — |
 | Controller setup | a user with a parser view (below) | an SNMPv3 user (below) |
 | Confirmed on | C9800-CL, IOS-XE 17.15.5, C9120AXI APs, in Home Assistant | the same controller: clients, SSIDs and bands matched SSH; signal built from its reports |
 

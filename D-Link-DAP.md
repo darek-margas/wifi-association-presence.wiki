@@ -10,6 +10,8 @@ and DAP-3662; other DAP models with the same CLI likely work.
 | Connected time | ✓ |
 | System name, location, firmware, hardware, uptime, CPU, memory | ✓ |
 | Model | not over the CLI: enter it in the access point's settings here |
+| Instant arrivals | ✓ (SNMP traps, once the DAP's trap server is set) |
+| [Fast departure](Troubleshooting#fast-departure) | ✓ (trap 20, a client left) |
 
 ## Setup
 
