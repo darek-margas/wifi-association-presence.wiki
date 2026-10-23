@@ -17,7 +17,9 @@ confirmed on that EAP670 by its owner; other models not yet. Testers wanted in t
 | [Fast departure](Troubleshooting#fast-departure) | — (polled only, no leave reports; departures follow the grace period) |
 
 So it does presence and which AP a device is on; the signal and coverage sensors stay
-empty for devices on these EAPs.
+empty for devices on these EAPs. A phone that walks out of range stays in the EAP's list
+for a few minutes before the grace period starts: see
+[Departures take longer than the grace period](Troubleshooting#departures-take-longer-than-the-grace-period).
 
 ## Setup
 
