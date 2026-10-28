@@ -3,8 +3,9 @@ TP-Link EAP access points that run **standalone**, without an Omada controller, 
 or a router with one built in) are better added as [TP-Link Omada](TP-Link-Omada): that
 gives signal and band too.
 
-**Experimental** (since 0.11.0): built from an EAP670's reports (firmware 1.3.13) and
-confirmed on that EAP670 by its owner; other models not yet. Testers wanted in the
+**Confirmed** on an EAP670 (firmware 1.3.13) in Home Assistant: presence, the right AP,
+and client counts matching the EAP's own list. Other models are likely to have the same
+table; reports welcome in the
 [Omada discussion](https://github.com/darek-margas/wifi-association-presence/discussions/4).
 
 | | |

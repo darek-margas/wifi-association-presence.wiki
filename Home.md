@@ -20,8 +20,7 @@ How each type is set up, what it reads and what to check:
   controller, over SSH or SNMP.
 - [TP-Link Omada](TP-Link-Omada): through the Omada controller, with a local account
   (experimental).
-- [TP-Link EAP, standalone](TP-Link-EAP): EAPs without a controller, over SNMP
-  (experimental).
+- [TP-Link EAP, standalone](TP-Link-EAP): EAPs without a controller, over SNMP.
 
 ## Help
 
