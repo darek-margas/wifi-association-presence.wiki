@@ -10,7 +10,7 @@
 - [TP-Link EAP, standalone](TP-Link-EAP)
 
 **Cars**
-- [Parking spots](Parking-spots) (beta)
+- [Parking spots](Parking-spots)
 
 **Help**
 - [Troubleshooting](Troubleshooting)

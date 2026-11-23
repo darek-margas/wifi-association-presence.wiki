@@ -24,7 +24,7 @@ How each type is set up, what it reads and what to check:
 
 ## Cars
 
-- [Parking spots](Parking-spots) (beta): a sensor over each parking space keeps a sleeping
+- [Parking spots](Parking-spots): a sensor over each parking space keeps a sleeping
   car home and says which spot it's in. With the ESP32 and ultrasonic sensor we use.
 
 ## Help

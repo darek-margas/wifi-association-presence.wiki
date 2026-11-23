@@ -1,4 +1,4 @@
-**Beta, 0.13.0b2.** Enable "Show beta versions" for the integration in HACS to get it.
+From 0.13.0.
 
 A parking spot keeps a car home while it sleeps off the Wi-Fi, and says which spot it is in. It reads Home Assistant entities, so any occupancy sensor works; below is the one we built.
 
