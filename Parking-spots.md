@@ -1,4 +1,4 @@
-**Beta, 0.13.0b1.** Enable "Show beta versions" for the integration in HACS to get it.
+**Beta, 0.13.0b2.** Enable "Show beta versions" for the integration in HACS to get it.
 
 A parking spot keeps a car home while it sleeps off the Wi-Fi, and says which spot it is in. It reads Home Assistant entities, so any occupancy sensor works; below is the one we built.
 
@@ -29,11 +29,12 @@ ESPHome config, ready to flash once your secrets are filled in: [examples/esphom
    - **Weakest RSSI** (−85 dBm) and **RSSI margin** (6 dB): the strongest car must be above the first and beat the next one by the second.
    - **<car> RSSI:** that car's sensor on this spot's ESP32. Not needed with one car.
 4. **Repeat** for each spot.
-5. **Check the area.** The spot's device starts in the occupancy sensor's area. Move it if the cars should show another area.
+5. **Optional, for cars parked outside:** Reconfigure the car and set its **Presence sensor**: for a Tesla, the Present sensor of the Tesla BLE ESP32 that hears it outside. While it's on, the car is home and `outside` even asleep and off the Wi-Fi.
+6. **Check the area.** The spot's device starts in the occupancy sensor's area. Move it if the cars should show another area.
 
 ## What you get
 
-- **Tracker:** home while the car is in a spot, with `parking_spot` and the spot's `area`, even when the car is off the Wi-Fi.
+- **Tracker:** home while the car is in a spot, with `parking_spot`, the spot as `access_point`, and the spot's `area`, even when the car is off the Wi-Fi. With a presence sensor on, the same with the sensor's device and area.
 - **Parking** (per car): `in_spot`, `outside` (home by Wi-Fi but in no spot), `away`, or `home` when a spot can't tell.
 - **Occupant** (per spot): the car's name, `empty`, `other` or `unsure`.
 
@@ -44,7 +45,8 @@ A spot keeps the car it identified until it is empty. An open tailgate or a weak
 - **Occupant `other` with your car in the spot.** The height is outside the band: check the floor distance against the Distance sensor with the spot empty. A bonnet (about 200 cm from a 280 cm ceiling) is too low for the band. The spot waits for the roof, which normally comes within seconds as the car drives in.
 - **Occupant `other`, height fine.** No car was heard above the weakest RSSI: the RSSI sensor is disabled, unavailable, or for the wrong MAC. In diagnostics, `parking.spots.<name>.cars_with_rssi` lists the cars that have one.
 - **Occupant `unsure`.** Two cars are within the margin. It decides once one is clearly ahead; if it never does, move the ESP32 closer to the middle of the spot, or lower the margin.
-- **A car `outside` that is in the garage, or `away` on the driveway.** Outside and away come from the access points. A sleeping car off the Wi-Fi and in no spot shows away.
+- **A car `away` on the driveway.** It's asleep, off the Wi-Fi and in no spot. Give it a presence sensor (step 5).
+- **A car `outside` that is in the garage.** The spot didn't identify it: see Occupant above.
 
 Download diagnostics on the integration page shows what each spot sees (kind, car, height, settings) and where each car is placed.
 
