@@ -22,6 +22,11 @@ How each type is set up, what it reads and what to check:
   (experimental).
 - [TP-Link EAP, standalone](TP-Link-EAP): EAPs without a controller, over SNMP.
 
+## Cars
+
+- [Parking spots](Parking-spots) (beta): a sensor over each parking space keeps a sleeping
+  car home and says which spot it's in. With the ESP32 and ultrasonic sensor we use.
+
 ## Help
 
 - [Troubleshooting](Troubleshooting): what the error messages mean and what to check.

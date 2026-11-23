@@ -9,6 +9,9 @@
 - [TP-Link Omada](TP-Link-Omada)
 - [TP-Link EAP, standalone](TP-Link-EAP)
 
+**Cars**
+- [Parking spots](Parking-spots) (beta)
+
 **Help**
 - [Troubleshooting](Troubleshooting)
 
