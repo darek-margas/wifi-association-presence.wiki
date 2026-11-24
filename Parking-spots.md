@@ -1,11 +1,17 @@
 From 0.13.0.
 
+<img src="https://raw.githubusercontent.com/darek-margas/wifi-association-presence/main/docs/images/parking-spot-sensor.jpg" alt="Our parking spot sensor on the garage door opener's rail" width="300" align="right">
+
 A parking spot keeps a car home while it sleeps off the Wi-Fi, and says which spot it is in. It reads Home Assistant entities, so any occupancy sensor works; below is the one we built.
 
 ## The sensor we use
 
 - **ESP32-C3 Super Mini** and an **HC-SR04** ultrasonic sensor, in the ceiling about 3 m above the floor, one per spot.
-- **Echo divider:** the HC-SR04's echo is 5 V. It goes through 10k on top and 20k to GND into GPIO3, not GPIO2 (a strapping pin).
+- **Echo divider:** the HC-SR04's echo is 5 V. It goes through 10k on top and 20k to GND into GPIO3.
+- **GPIO3, not GPIO2.** The box's original diagram uses GPIO2, a strapping pin of the C3: the divider's 20k to GND holds it low at power-up, which could upset boot. GPIO3 is the next pin on the same side.
+
+<img src="https://raw.githubusercontent.com/darek-margas/wifi-association-presence/main/docs/images/parking-spot-wiring.svg?sanitize=true" alt="Wiring: 5V to Vcc, GND to Gnd, GPIO5 to Trig, Echo through 10 kOhm to GPIO3, 20 kOhm from GPIO3 to GND" width="640">
+
 - **The box:** polle87's [Universal Distance Sensor for Home Assistant](https://makerworld.com/en/models/3368970) on MakerWorld. It isn't ours; its page lists the parts and has three lids (insert nuts, screws, or tape).
 - **Bluetooth:** the same ESP32 scans the cars' adverts with one `ble_rssi` sensor per car. Cars advertise for the phone key even asleep, and listening doesn't disturb a Tesla BLE connection.
 
