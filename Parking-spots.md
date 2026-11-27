@@ -46,6 +46,8 @@ ESPHome config, ready to flash once your secrets are filled in: [examples/esphom
 
 A spot keeps the car it identified until it is empty. An open tailgate or a weak advert doesn't move it out.
 
+From 0.14.0b3, a sensor that stops reporting (its ESP32 restarts, or Home Assistant does) is not a departure: the car stays home for the grace period, and a restart continues the visit with the same `arrived_at`. Before that version, a sleeping car turned away and arrived again each time.
+
 ## When it reads wrong
 
 - **Occupant `other` with your car in the spot.** The height is outside the band: check the floor distance against the Distance sensor with the spot empty. A bonnet (about 200 cm from a 280 cm ceiling) is too low for the band. The spot waits for the roof, which normally comes within seconds as the car drives in.
