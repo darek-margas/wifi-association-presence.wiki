@@ -110,6 +110,16 @@ The DAP's syslog (**Wireless Activity**) names the client, but it sends one line
 every 21 seconds from a queue, so a join arrives 20-70 s late, and it drops lines when
 busy. Traps arrive within the same second.
 
+## Restart button (beta, 0.14.0b1)
+
+The AP's device page has a **Restart** button (under Configuration). It logs in to the AP's web interface with the same username and password as the console, and presses the web interface's own Restart.
+
+It doesn't use the console because the console can't do it: on a DAP-2610 with firmware v2.06, `reboot` prints `sh: can't open '/dev/null': Permission denied` and the AP stays up, whether sent by the integration or typed in an SSH session. SNMP's restart object (`deviceRestart` in D-Link's MIB) takes the value and ignores it too.
+
+What it needs: the web interface reachable from Home Assistant over HTTP on port 80. If **Limit Administrator** is on, Home Assistant's address must be allowed.
+
+If it fails, the dialog says why, and the log has `Restarting access point <name> failed: <reason>`.
+
 ## Testing
 
 ```
