@@ -120,6 +120,8 @@ What it needs: the web interface reachable from Home Assistant over HTTP on port
 
 If it fails, the dialog says why, and the log has `Restarting access point <name> failed: <reason>`.
 
+Confirmed on a DAP-2610 (firmware v2.06): back in about 35 seconds, uptime reset. Not yet tried on a DAP-3662.
+
 ## Testing
 
 ```

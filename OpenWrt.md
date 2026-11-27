@@ -70,6 +70,10 @@ With debug logging on, the lines to look for are
 refresh`. Reports from real routers are welcome in the
 [OpenWrt discussion](https://github.com/darek-margas/wifi-association-presence/discussions/14).
 
+## Restart button (beta, 0.14.0b2)
+
+The AP's device page has a **Restart** button (under Configuration). It runs `reboot` over SSH with the same login as the polls; the AP is back after its usual boot time, and its devices ride it out on the grace period. A login that isn't root needs to be allowed to run `reboot`. If it fails, the dialog says why, and the log has `Restarting access point <name> failed: <reason>`.
+
 ## Testing
 
 ```
