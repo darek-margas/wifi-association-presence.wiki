@@ -120,7 +120,7 @@ What it needs: the web interface reachable from Home Assistant over HTTP on port
 
 If it fails, the dialog says why, and the log has `Restarting access point <name> failed: <reason>`.
 
-Confirmed on a DAP-2610 (firmware v2.06): back in about 35 seconds, uptime reset. On a DAP-3662 (firmware v2.01) it needs 0.14.0b5. It failed with "web login rejected" before b4 (that AP only salts its login page for a session cookie like its own page's), and in b4 with "auth_key cookie has no counter" (it keys that cookie with the password, the DAP-2610 with a hash of it).
+Confirmed on a DAP-2610 (firmware v2.06): back in about 35 seconds, uptime reset. Confirmed on a DAP-3662 (firmware v2.01) from 0.14.0b5: web interface back in about 20 seconds, uptime reset. It failed with "web login rejected" before b4 (that AP only salts its login page for a session cookie like its own page's), and in b4 with "auth_key cookie has no counter" (it keys that cookie with the password, the DAP-2610 with a hash of it).
 
 ## Testing
 
