@@ -110,7 +110,7 @@ The DAP's syslog (**Wireless Activity**) names the client, but it sends one line
 every 21 seconds from a queue, so a join arrives 20-70 s late, and it drops lines when
 busy. Traps arrive within the same second.
 
-## Restart button (beta, 0.14.0b1)
+## Restart button (0.14.0)
 
 The AP's device page has a **Restart** button (under Configuration). It logs in to the AP's web interface with the same username and password as the console, and presses the web interface's own Restart.
 
@@ -120,7 +120,9 @@ What it needs: the web interface reachable from Home Assistant over HTTP on port
 
 If it fails, the dialog says why, and the log has `Restarting access point <name> failed: <reason>`.
 
-Confirmed on a DAP-2610 (firmware v2.06): back in about 35 seconds, uptime reset. Confirmed on a DAP-3662 (firmware v2.01) from 0.14.0b5: web interface back in about 20 seconds, uptime reset. It failed with "web login rejected" before b4 (that AP only salts its login page for a session cookie like its own page's), and in b4 with "auth_key cookie has no counter" (it keys that cookie with the password, the DAP-2610 with a hash of it).
+Confirmed on a DAP-2610 (firmware v2.06): back in about 35 seconds, uptime reset. Confirmed on a DAP-3662 (firmware v2.01): web interface back in about 20 seconds, uptime reset.
+
+The two models' pages differ, and other DAP models may differ again. The DAP-3662 failed with "web login rejected" until 0.14.0b4 (it only salts its login page for a session cookie like its own page's), and in b4 with "auth_key cookie has no counter" (it keys that cookie with the password, the DAP-2610 with a hash of it). If yours fails, open an issue with the log line, the model and the firmware. The login page (`http://<AP>/login.php`, no password needed to open it) is useful too: it holds the script the browser runs.
 
 ## Testing
 
